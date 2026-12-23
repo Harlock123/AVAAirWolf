@@ -94,6 +94,21 @@ project: a warning fails the build, so keep it at zero.
   (`SpecialFolder.ApplicationData`, `AVAAirWolf`); tests load the table from a fresh temporary folder and run
   with `Silent = true`.
 - **Line endings.** The sources are LF; `app.manifest` is CRLF. Keep each file's existing line endings.
+- **The icon** is drawn in `src/AVAAirWolf/Assets/AppIcon.svg` (and `AppIcon-small.svg`, simpler shapes for 16 to
+  24 px): an original attack helicopter flying low over hills at dusk, a target box on the ground ahead.
+  It is original: never the arcade game's logo, lettering, sprites or characters.
+  `Assets/make-icons.sh` renders them into `AppIcon.ico` (the .exe's `ApplicationIcon`, and the window's `Icon`),
+  `AppIcon.png` and `AppIcon.icns`; commit what it writes. A new window needs `Icon="/Assets/AppIcon.ico"`. On
+  macOS the build puts the program in `AVAAirWolf.app` with `AppIcon.icns` and `packaging/macos/Info.plist`, then
+  `codesign --force --sign -` seals the whole bundle ad hoc and `codesign --verify --deep --strict` checks it; the
+  arm64 build must start there (`--version`). There's no developer ID, so users click **Open Anyway** in System
+  Settings › Privacy & Security, with `xattr -dr com.apple.quarantine AVAAirWolf.app` as the fallback. On Linux,
+  `install-desktop` (`Desktop/DesktopEntry.cs`, run by `Program` before any window) writes
+  `~/.local/share/applications/avaairwolf.desktop` and the PNG; its `StartupWMClass` is the window's X11 class,
+  the assembly name `AVAAirWolf`.
+- **One self-extracting file.** Publish with both `IncludeNativeLibrariesForSelfExtract` and
+  `IncludeAllContentForSelfExtract`: the second makes `AppContext.BaseDirectory` the folder it unpacks to, where
+  Silk.NET finds OpenAL, SDL2-CS finds SDL2 and `SoundManager` finds the sounds.
 
 ## Making a change
 
@@ -105,7 +120,11 @@ project: a warning fails the build, so keep it at zero.
 
 ## CI and releases
 
-`.github/workflows/build.yml` builds and tests every push and pull request. It then publishes self-contained
-single-file builds for win-x64/x86/arm64, linux-x64/arm64/arm and osx-x64/arm64, kept as workflow artifacts.
-Only pushes to `main` replace the assets of the `latest` pre-release, and a `v*` tag makes a proper release.
+`.github/workflows/build.yml` builds and tests every push. It then publishes self-contained single-file builds for
+win-x64/x86/arm64, linux-x64/arm64/arm and osx-x64/arm64 (the macOS ones on a `macos-15` runner, as a sealed
+`.app`), checks each is one file with its native libraries inside (`tools/check_single_file.py`) and that it starts
+(`--version`). Each publish job uploads its download straight to the release (the run's artifacts are only a
+one-day convenience copy). Only pushes to `main` replace the assets of the `latest` pre-release, and a `v*` tag
+makes a proper release, whose notes start with `packaging/release-install.md`. The version is `<Version>` in
+`src/AVAAirWolf/AVAAirWolf.csproj`; `--version` prints it and CI checks that it does.
 A release also asks the portfolio site to rebuild, if the `SITE_REFRESH_TOKEN` secret is set.

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- AVA Air Wolf's icon: an original attack helicopter flying low over the hills, a target box on the ground ahead.
+       make-icons.sh renders it (AppIcon-small.svg below 32 px). -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e88a3a"/>
+      <stop offset="1" stop-color="#f6cf7a"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="url(#sky)"/>
+  <!-- hills -->
+  <path d="M8 196 C50 164 84 170 118 186 C150 200 190 160 248 176 V196 C248 224 224 248 196 248 H60 C32 248 8 224 8 196 Z" fill="#4d7a3a"/>
+  <path d="M8 214 C60 196 110 214 150 206 C190 198 220 206 248 202 V196 C248 224 224 248 196 248 H60 C32 248 8 224 8 196 Z" fill="#2f5426"/>
+  <!-- target box on a ground target -->
+  <rect x="172" y="168" width="44" height="34" fill="none" stroke="#ff3b2e" stroke-width="6"/>
+  <rect x="186" y="180" width="16" height="12" fill="#1c1c1c"/>
+  <!-- the gunship, nose to the right -->
+  <g fill="#2a3138" stroke="#2a3138" stroke-linejoin="round">
+    <!-- rotor -->
+    <rect x="34" y="62" width="184" height="9" rx="4.5"/>
+    <rect x="120" y="68" width="10" height="20"/>
+    <!-- tail boom and tail rotor -->
+    <path d="M36 102 L104 108 L104 124 L44 114 Z"/>
+    <path d="M30 86 L44 86 L50 118 L36 120 Z"/>
+    <circle cx="36" cy="100" r="13" fill="none" stroke-width="5"/>
+    <!-- body -->
+    <path d="M96 100 C110 86 146 84 170 92 L200 108 C206 114 204 124 196 128 L120 134 C104 134 94 120 96 100 Z"/>
+    <!-- skids -->
+    <path d="M110 134 V148 M170 130 V148" stroke-width="6" fill="none"/>
+    <path d="M96 150 H186" stroke-width="7" stroke-linecap="round" fill="none"/>
+  </g>
+  <!-- canopy and a rocket pod on the stub wing -->
+  <path d="M148 92 L176 96 L196 110 L156 110 Z" fill="#7ec3e6"/>
+  <rect x="114" y="118" width="40" height="11" rx="5" fill="#5a646e"/>
+  <path d="M188 130 L220 138" stroke="#2a3138" stroke-width="6" stroke-linecap="round"/>
+</svg>

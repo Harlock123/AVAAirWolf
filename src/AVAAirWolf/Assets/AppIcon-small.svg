@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- AppIcon.svg with fewer, heavier shapes, so it still reads at 16 to 24 px. make-icons.sh uses it for those sizes. -->
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="#ef9a48"/>
+  <path d="M8 190 C80 168 170 200 248 178 V196 C248 224 224 248 196 248 H60 C32 248 8 224 8 196 Z" fill="#2f5426"/>
+  <g fill="#1e2328">
+    <rect x="24" y="52" width="208" height="20" rx="10"/>
+    <rect x="116" y="64" width="22" height="26"/>
+    <path d="M20 92 L104 104 L104 132 L20 116 Z"/>
+    <path d="M90 104 C106 82 152 80 180 92 L214 112 C222 122 218 138 206 142 L116 150 C94 150 84 130 90 104 Z"/>
+  </g>
+  <path d="M150 92 L182 98 L208 118 L156 118 Z" fill="#8fd0f0"/>
+</svg>
